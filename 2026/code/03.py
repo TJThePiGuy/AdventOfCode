@@ -5,8 +5,9 @@ from collections import defaultdict
 puzzle = Puzzle(year=2026, day=3)
 data = puzzle.input_data
 
+
 def part_a():
-    xpos:dict[int,set[int]] = defaultdict(set)
+    xpos: dict[int, set[int]] = defaultdict(set)
     for y, line in enumerate(data.split('\n')):
         for x, char in enumerate(line):
             if char == "#":
@@ -21,15 +22,16 @@ def part_a():
                 squares += 1
     print(squares)
     puzzle.answer_a = squares
-    
+
+
 def part_b():
     spots = set()
     for y, line in enumerate(data.split('\n')):
         for x, char in enumerate(line):
             if char == "#":
-                spots.add((x,y))
+                spots.add((x, y))
     squares = 0
-    for (x1, y1), (x2, y2) in combinations(sorted(spots),2):
+    for (x1, y1), (x2, y2) in combinations(sorted(spots), 2):
         if y1 > y2:
             x1, y1, x2, y2 = x2, y2, x1, y1
         dx = x2 - x1
@@ -38,6 +40,7 @@ def part_b():
             squares += 1
     print(squares//2)
     puzzle.answer_b = squares//2
+
 
 part_a()
 part_b()
